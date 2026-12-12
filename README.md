@@ -1,68 +1,28 @@
-# Screen + Webcam Recorder
+# Rollo
 
-This web app lets users:
-- Start screen recording from a laptop/desktop browser
-- Capture webcam at the same time
-- Record screen/share audio and microphone audio
-- Choose where webcam appears on top of the screen recording
-- Control webcam focus with size, zoom, and fit mode
-- Download or share the final recorded video (`.webm`)
-- Use a clean shadcn-style UI for all controls
+Open the recorder as a guest or [configure Google sign-in](docs/sign-in.md). Both paths land on the same recording screen. Your videos stay in the current tab. Download each take before closing or reloading the page.
 
-## Build Plan
+## Run locally
 
-1. Recording capture
-- Capture display media with `getDisplayMedia()`
-- Capture webcam video with `getUserMedia()`
-
-2. Video composition
-- Render screen and webcam into a hidden `<canvas>`
-- Keep webcam as picture-in-picture overlay on top of screen
-- Let users switch overlay position: top-left, top-right, bottom-left, bottom-right
-
-3. Recording output
-- Convert canvas to stream with `canvas.captureStream()`
-- Record with `MediaRecorder` and codec fallback
-- Generate downloadable blob URL for playback and export
-
-4. Sharing UX
-- Add `Download Video` action
-- Add `Share Video` action using Web Share API (with browser support checks)
-
-5. Reliability and edge cases
-- Stop recording if user ends screen share from browser controls
-- Clean up all media tracks and animation frames
-- Show permission/error states and mobile warning
-
-## Current Status
-
-Implemented in [src/app/page.tsx](/Users/marciaong/Documents/source-code/Personal/web-record/src/app/page.tsx):
-- Screen + webcam recording pipeline
-- Canvas compositing and live mixed preview
-- Overlay position controls
-- Download and share actions
-- Mobile and permission handling
-
-## Run Locally
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [localhost:3000](http://localhost:3000). Camera, microphone and display capture need a secure origin such as localhost or HTTPS.
 
-## Test Flow
+## Make a recording
 
-1. Click `Start Recording`
-2. Approve screen and camera permissions
-3. Pick a camera position button
-4. Click `Stop Recording`
-5. Play back the video
-6. Click `Download Video` or `Share Video`
+1. Choose **Screen** or **Camera only**. Switch on **Microphone** to narrate. To include your face over a shared screen, enable **Camera** and use **Adjust camera** to check framing.
+2. Click **Record screen** and choose a source in the browser. Include tab audio in the picker if available. Camera-only recordings skip the picker. Recording starts after the requested permissions are granted.
+3. Stop in Rollo or use the browser’s sharing bar. Play back and download your video, or use **Share file** if the browser supports it.
+4. Choose **Record again** for another take. Previous videos remain available in this tab until discarded or the page is closed. Input preferences and camera framing survive a reload in the same tab.
 
-## Browser Notes
+Desktop Chrome and Edge are the main screen-recording targets. Devices without screen sharing can still use camera-only mode when supported. The export uses the browser’s recording format. There is no server upload or account video library.
 
-- Best support: Chrome/Edge on desktop
-- Safari and Firefox may have limitations for `MediaRecorder`, codecs, or file sharing
-- Mobile browsers are not supported for this workflow
+## Development
+
+- [Recorder UX plan](docs/recorder-ux-plan.md)
+- [Browser tests and manual release checks](docs/testing.md)
+- [Capture engine](src/lib/capture.ts) and [camera overlay](src/lib/capture-overlay.ts)
+- [Recording states and local takes](src/components/recorder/use-recorder.ts)

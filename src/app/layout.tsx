@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/dm-sans";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Screen Recording POC",
-  description: "Screen capture proof of concept using getDisplayMedia",
+  title: "Rollo · Screen recorder",
+  description:
+    "Record your screen, camera and voice directly in your browser. Preview and download your video privately.",
 };
 
 export default function RootLayout({
